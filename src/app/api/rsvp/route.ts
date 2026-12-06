@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const parsed = rsvpSchema.safeParse(body);
   if (!parsed.success) return Response.json({ error: firstError(parsed.error) }, { status: 400 });
 
-  const { rsvp, created } = upsertRsvp(parsed.data);
+  const { rsvp, created } = await upsertRsvp(parsed.data);
   return Response.json({
     created,
     message: created ? "תודה! אישור ההגעה שלך נקלט בהצלחה" : "אישור ההגעה שלך עודכן בהצלחה!",

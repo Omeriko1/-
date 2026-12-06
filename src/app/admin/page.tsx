@@ -8,5 +8,5 @@ export const metadata = { title: "ניהול אירוע", robots: { index: false
 
 export default async function AdminPage() {
   if (!(await isAdmin())) return <LoginForm />;
-  return <AdminApp initialEvent={getEvent()} initialRsvps={listRsvps()} />;
+  return <AdminApp initialEvent={await getEvent()} initialRsvps={await listRsvps()} />;
 }

@@ -12,7 +12,7 @@ async function idOf(ctx: Ctx) {
 export async function PATCH(req: Request, ctx: Ctx) {
   if (!(await isAdmin())) return unauthorized();
   const id = await idOf(ctx);
-  const existing = id ? getRsvp(id) : null;
+  const existing = id ? await getRsvp(id) : null;
   if (!id || !existing) return Response.json({ error: "האורח לא נמצא" }, { status: 404 });
 
   const body = await req.json().catch(() => null);
@@ -23,14 +23,14 @@ export async function PATCH(req: Request, ctx: Ctx) {
   const parsed = rsvpSchema.safeParse(merged);
   if (!parsed.success) return Response.json({ error: firstError(parsed.error) }, { status: 400 });
 
-  const dup = findByPhone(parsed.data.phone);
+  const dup = await findByPhone(parsed.data.phone);
   if (dup && dup.id !== id) return Response.json({ error: "מספר הטלפון כבר קיים ברשימה" }, { status: 409 });
-  return Response.json({ rsvp: updateRsvp(id, parsed.data) });
+  return Response.json({ rsvp: await updateRsvp(id, parsed.data) });
 }
 
 export async function DELETE(_req: Request, ctx: Ctx) {
   if (!(await isAdmin())) return unauthorized();
   const id = await idOf(ctx);
-  if (!id || !deleteRsvp(id)) return Response.json({ error: "האורח לא נמצא" }, { status: 404 });
+  if (!id || !(await deleteRsvp(id))) return Response.json({ error: "האורח לא נמצא" }, { status: 404 });
   return Response.json({ ok: true });
 }

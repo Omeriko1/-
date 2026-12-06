@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
-  return Response.json(getEvent());
+  return Response.json(await getEvent());
 }
 
 export async function PUT(req: Request) {
@@ -21,7 +21,7 @@ export async function PUT(req: Request) {
   }
   const str = (k: string) => (typeof form.get(k) === "string" ? (form.get(k) as string) : "");
 
-  const current = getEvent();
+  const current = await getEvent();
   const parsed = eventSchema.safeParse({
     eventType: str("eventType"), title: str("title"), eventDate: str("eventDate"),
     eventTime: str("eventTime"), location: str("location"), mapUrl: str("mapUrl"),
@@ -49,7 +49,7 @@ export async function PUT(req: Request) {
     imageUrl = current.imageUrl;
   }
 
-  const saved = saveEvent({ ...parsed.data, imageUrl });
+  const saved = await saveEvent({ ...parsed.data, imageUrl });
   if (current.imageUrl && current.imageUrl !== saved.imageUrl) await deleteImage(current.imageUrl);
   return Response.json({ event: saved, message: "ההגדרות נשמרו בהצלחה" });
 }

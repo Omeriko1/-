@@ -15,7 +15,7 @@ function cell(v: string | number): string {
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
   const header = ["שם מלא", "טלפון", "סטטוס", "כמות מגיעים", "הערה / ברכה", "עודכן לאחרונה"];
-  const rows = listRsvps().map((r) => [
+  const rows = (await listRsvps()).map((r) => [
     r.name,
     formatPhone(r.phone),
     STATUS_LABEL[r.status],
