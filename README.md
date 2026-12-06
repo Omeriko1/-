@@ -22,3 +22,8 @@ npm run build && npm start
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_BUCKET` | אם מוגדרים – תמונות ההזמנה נשמרות ב-Supabase Storage; אחרת ב-`public/uploads` |
 
 הנתונים נשמרים ב-`data/rsvp.db` (נוצר אוטומטית עם ברירות מחדל בעברית).
+
+## פריסה ב-Render (עם דומיין)
+1. ב-[render.com](https://render.com): **New → Blueprint** → בחרו את הריפו הזה (הקובץ `render.yaml` מוגדר מראש).
+2. הזינו `ADMIN_PASSWORD` כשתתבקשו. הדיסק הקבוע (`/var/data`) שומר את מסד הנתונים והתמונות.
+3. לדומיין משלכם: Settings → Custom Domains → הוסיפו את הדומיין ועדכנו אצל הרשם רשומת CNAME לכתובת שמוצגת.

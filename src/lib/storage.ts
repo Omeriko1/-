@@ -9,7 +9,7 @@ export const ALLOWED_TYPES: Record<string, string> = {
 };
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(process.cwd(), "public", "uploads");
 
 /** בדיקת חתימת הקובץ (magic bytes) כדי לא להסתמך רק על ה-MIME שהדפדפן דיווח. */
 function matchesSignature(buf: Buffer, mime: string): boolean {

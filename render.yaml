@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rsvp-he
+    runtime: node
+    plan: starter            # דיסק קבוע דורש תוכנית בתשלום
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/event
+    disk:
+      name: rsvp-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ADMIN_PASSWORD
+        sync: false           # תתבקשו להזין בעת יצירת השירות
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/rsvp.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
